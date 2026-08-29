@@ -4,7 +4,7 @@
 
 Check that `librosaserver_src_integration.so` and `libminiz.so` are beside `librosaserver.so`.
 
-The start command must preload both files. Lua must also load them through `require`. The SRC runtime loads `librosaserver_src_integration`; the ZIP module must also be available to the server runtime.
+The start command must preload both files. Lua must also load them through `require`. The SRC runtime loads `librosaserver_src_integration`. The ZIP module must also be available to the server runtime.
 
 Use the [`rs_utils` installation guide](https://github.com/SubRosaCustom/rs_utils/wiki/Installation) and compare every file name.
 

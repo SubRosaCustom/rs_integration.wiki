@@ -2,7 +2,14 @@
 
 `rs_integration` adds the global `src` table to the RosaServer Lua runtime. It also adds functions to `itemTypes` and `vehicleTypes`.
 
-The current type definitions and every function signature are in the [Lua metadata](https://github.com/SubRosaCustom/rs_integration/tree/main/.meta/template). This page explains the functions you normally call.
+The current type definitions and every function signature are in the [Lua metadata](https://github.com/SubRosaCustom/rs_integration/tree/main/.meta/template).
+
+Use these pages for full examples:
+
+- [Events and binary data](Events-and-binary-data)
+- [Custom item types](Custom-item-types)
+- [Custom vehicle types](Custom-vehicle-types)
+- [Human models and world blocks](Human-models-and-world-blocks)
 
 ## Refresh client files
 
@@ -104,3 +111,37 @@ src.deleteBlock(x, y, z)
 ```
 
 This deletes the block on the server and sends the same change to SRC clients. It returns `false` when the block is already empty.
+
+## Function list
+
+| Function | Use |
+| --- | --- |
+| `src.refresh()` | Send the current file index again. |
+| `src.refreshSyncFiles()` | Scan client files, then send the new index. |
+| `src.onClientEvent()` | Receive a named event from client Lua. |
+| `src.emitClientEvent()` | Send a named event to client Lua. |
+| `src.reloadClientPlugin()` | Reload one synced client plugin. |
+| `src.syncClientItemTypes()` | Send a prepared item type payload. Most plugins should not call this. |
+| `src.syncClientVehicleTypes()` | Send a prepared vehicle type payload. Most plugins should not call this. |
+| `src.syncCustomItemTypes()` | Build and send all current custom item types. |
+| `src.setItemTypeModel()` | Set the client CMO model for an item type. |
+| `src.setItemTypeIcon()` | Set its inventory icon. |
+| `src.setItemTypeITM()` | Load and send an `.itm` definition. |
+| `src.setItemTypeIT3()` | Load and send an `.it3` definition. |
+| `src.setItemTypeTexture()` | Set its model texture. |
+| `src.setItemTypeFireSounds()` | Set one or more firing sounds. |
+| `src.syncCustomVehicleTypes()` | Build and send all current custom vehicle types. |
+| `src.setVehicleTypeModel()` | Set the client model for a vehicle type. |
+| `src.setVehicleTypeAudio()` | Set its engine audio name. |
+| `src.registerHumanModel()` | Register a male and female CMC pair. |
+| `src.registerHumanNecktie()` | Register a necktie CMC pair. |
+| `src.registerHumanNecklace()` | Register a necklace CMC pair. |
+| `src.deleteBlock()` | Delete a server block and send the deletion to clients. |
+| `src.getClientState()` | Read one player's SRC connection state. |
+| `src.getClientPlayer()` | Resolve a player from an SRC connection. |
+| `src.listScripts()` | Scan and return script file records. |
+| `src.binary()` | Wrap bytes for event transport. |
+| `src.blob()` | Alias of `src.binary()`. |
+| `itemTypes.clone()` | Clone a stock or custom item type. |
+| `vehicleTypes.new()` | Create a vehicle type from a full definition. |
+| `vehicleTypes.clone()` | Clone a stock or custom vehicle type. |

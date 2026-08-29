@@ -1,0 +1,166 @@
+# Events and binary data
+
+SRC events send small values between server Lua and client Lua. The server must check every client request.
+
+## Supported values
+
+Events support these values:
+
+- `nil`
+- booleans
+- numbers
+- strings
+- binary values made with `src.blob()` or `blob()`
+
+Events do not encode Lua tables or game userdata. Send separate values, JSON, or your own binary format.
+
+## Receive a client event
+
+Register the handler once while the server plugin loads:
+
+```lua
+src.onClientEvent("garage.request", function(connection, vehicle_index)
+	local player = src.getClientPlayer(connection)
+	if not player then
+		return
+	end
+
+	if type(vehicle_index) ~= "number" then
+		return
+	end
+
+	local vehicle = vehicles[vehicle_index]
+	if not vehicle or not vehicle.isActive then
+		return
+	end
+
+	src.emitClientEvent(player, "garage.result", true, vehicle.index)
+end)
+```
+
+`src.onClientEvent(name, function)` returns `false` when another event name has the same event hash. Treat this as a startup error.
+
+```lua
+assert(src.onClientEvent("garage.request", handle_garage_request))
+```
+
+## Send to one player
+
+```lua
+src.emitClientEvent(player, "notice.show", "Welcome to the server")
+```
+
+The function returns `true` when the event entered that player's queue. It returns `false` when the player has no ready SRC connection.
+
+## Send to every SRC player
+
+Pass `nil` as the player:
+
+```lua
+local sent_count = src.emitClientEvent(nil, "round.timer", round_timer)
+print(string.format("Timer sent to %d SRC clients", sent_count))
+```
+
+The broadcast form returns the number of client queues that accepted the event.
+
+## Client side pair
+
+The matching SRCC code is:
+
+```lua
+onServerEvent("notice.show", function(message)
+	print(message)
+end)
+
+emitServerEvent("garage.request", vehicle.index)
+```
+
+Use the exact same event name on both sides. Event names are case-sensitive.
+
+## Binary data
+
+Wrap raw bytes before you send them:
+
+```lua
+local payload = string.pack(">I2I2", score_a, score_b)
+src.emitClientEvent(player, "score.binary", src.blob(payload))
+```
+
+Read the blob on the client:
+
+```lua
+onServerEvent("score.binary", function(data)
+	local score_a = data:readUShort(1)
+	local score_b = data:readUShort(3)
+	print(score_a, score_b)
+end)
+```
+
+Blob offsets start at one. Check `data:size()` before you read a value.
+
+## JSON data
+
+JSON is simpler for small named records:
+
+```lua
+local encoded = json.encode({
+	name = player.name,
+	team = player.team,
+})
+
+src.emitClientEvent(player, "player.summary", encoded)
+```
+
+On the client:
+
+```lua
+onServerEvent("player.summary", function(encoded)
+	local summary = json.decode(encoded)
+	print(summary.name, summary.team)
+end)
+```
+
+Do not use events for models, textures, sounds, or large scripts. Put those files under `clientRoot` and use the normal sync system.
+
+## Check the client state
+
+```lua
+local state = src.getClientState(player)
+
+print(state.connected)
+print(state.hello)
+print(state.syncState)
+print(state.ready)
+```
+
+`connected` means that an SRC TCP connection exists. `ready` means synchronization completed for the current generation.
+
+## List synced scripts
+
+```lua
+for _, record in ipairs(src.listScripts()) do
+	print(record.path, record.size, record.sha256)
+end
+```
+
+Each record has `path`, `size`, `sha256`, `mtime`, `source_path`, and `kind`.
+
+## Refresh and reload
+
+Use a full scan after files change:
+
+```lua
+src.refreshSyncFiles()
+```
+
+Use the current in-memory index when you only need to resend it:
+
+```lua
+src.refresh()
+```
+
+Reload one client plugin by its file name:
+
+```lua
+src.reloadClientPlugin("shop")
+```
