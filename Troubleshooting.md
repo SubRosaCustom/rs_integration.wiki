@@ -1,0 +1,51 @@
+# Troubleshooting
+
+## `require` cannot find a native library
+
+Check that `librosaserver_src_integration.so` and `libminiz.so` are beside `librosaserver.so`.
+
+The start command must preload both files. Lua must also load them through `require`. The SRC runtime loads `librosaserver_src_integration`; the ZIP module must also be available to the server runtime.
+
+Use the [`rs_utils` installation guide](https://github.com/SubRosaCustom/rs_utils/wiki/Installation) and compare every file name.
+
+## The server says the game version is unsupported
+
+The current `rs_utils` native layout supports Sub Rosa `38e`. Do not force it to load on another version. Wrong native offsets can crash the server or corrupt game state.
+
+Install a matching release or wait until `rs_utils` adds support for that game version.
+
+## `/srcstatus` says `runtimeActive=false`
+
+Check these items:
+
+1. `config.src.enabled` is `true`.
+2. The `srcutils` plugin is enabled.
+3. `main/src/init.lua` exists in the RosaServerCore tree.
+4. The native helper loaded without an error.
+5. The configured TCP port is free.
+
+## Scripts or assets are missing
+
+Run `/srcrefresh`, then check `/srcstatus` again.
+
+Scripts must be under `<clientRoot>/scripts`. Assets must be under `<clientRoot>/assets`. Check the spelling and capitalization of `clientRoot`, because Linux paths are case-sensitive.
+
+## A local player can join but an external player cannot
+
+Allow and forward TCP and UDP on the Sub Rosa server port. Many existing Sub Rosa setups only forward UDP.
+
+Test from outside the server's local network. Testing through the public address from inside the same network can fail when the router does not support NAT loopback.
+
+## Synchronization does not finish
+
+Run `/srcclients`. The player should show `hello=yes` and `bound=yes`.
+
+Then run `/srcdumpstate`. Check for pending files, queued send bytes, and pending events that keep increasing.
+
+Do not raise every transfer limit at once. Change one measured limit, restart the test, and compare the result.
+
+## A client plugin does not reload
+
+Use the plugin file name with `/srcreloadplugin`. Do not use `plugin.name` from inside the Lua file.
+
+For a single-file plugin at `plugins/noclip.lua`, use `noclip`. For a directory plugin at `plugins/shop/init.lua`, use `shop`.

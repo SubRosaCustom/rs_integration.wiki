@@ -1,0 +1,106 @@
+# Lua API
+
+`rs_integration` adds the global `src` table to the RosaServer Lua runtime. It also adds functions to `itemTypes` and `vehicleTypes`.
+
+The current type definitions and every function signature are in the [Lua metadata](https://github.com/SubRosaCustom/rs_integration/tree/main/.meta/template). This page explains the functions you normally call.
+
+## Refresh client files
+
+```lua
+src.refreshSyncFiles()
+```
+
+This scans `<clientRoot>/scripts` and `<clientRoot>/assets`, then refreshes connected clients.
+
+`src.refresh()` only sends the file index that is already in memory. Use `src.refreshSyncFiles()` after files change.
+
+## Send events to client Lua
+
+```lua
+src.emitClientEvent(player, "shop.open", shop_id)
+```
+
+Pass `nil` as the player to send the event to every connected SRC client.
+
+The event arguments can contain `nil`, booleans, numbers, strings, and values returned by `src.blob(bytes)`.
+
+## Receive events from client Lua
+
+```lua
+src.onClientEvent("shop.buy", function(connection, item_type_index)
+	local player = src.getClientPlayer(connection)
+	if not player then
+		return
+	end
+
+	-- Check the request on the server before changing game state.
+end)
+```
+
+The server stays authoritative. Treat every value from a client as untrusted input.
+
+## Check a player's SRC state
+
+```lua
+local state = src.getClientState(player)
+
+if state.ready then
+	player:sendMessage("SRC synchronization is ready")
+end
+```
+
+The result includes `connected`, `hello`, `syncState`, `ready`, file counts, the loaded level, the persistent mode, and the TCP port.
+
+## Custom item types
+
+Clone a stock item type into a custom slot:
+
+```lua
+local item_type = itemTypes.clone("Burger", {
+	name = "Custom Burger",
+	price = 25,
+	mass = 0.4,
+})
+
+src.setItemTypeModel(item_type, "data/model/custom_burger.cmo")
+src.setItemTypeIcon(item_type, "texture/custom_burger.png")
+```
+
+Custom item slots use indexes `46` through `254`. Other item functions can set `.itm`, `.it3`, texture, icon, and gunshot sound data.
+
+Register custom item types in the `SRC_InitItemType` hook. This includes them in the first sync.
+
+## Custom vehicle types
+
+Use `vehicleTypes.clone` when a new vehicle starts from an existing type. Use `vehicleTypes.new` when you need a full definition.
+
+Custom vehicle slots use indexes `17` through `127`.
+
+```lua
+local vehicle_type = vehicleTypes.clone("Town Car", {
+	name = "Delivery Car",
+	model = "data/model/delivery_car.sbv",
+	mass = 1400,
+})
+
+src.setVehicleTypeAudio(vehicle_type, "delivery_car")
+```
+
+## Human models and accessories
+
+```lua
+src.registerHumanModel(20, {
+	male = "worker_m",
+	female = "worker_f",
+})
+```
+
+Human model indexes use `0` through `29`. Custom neckties use `11` through `15`, and custom necklaces use `3` through `15`.
+
+## Delete a world block
+
+```lua
+src.deleteBlock(x, y, z)
+```
+
+This deletes the block on the server and sends the same change to SRC clients. It returns `false` when the block is already empty.
