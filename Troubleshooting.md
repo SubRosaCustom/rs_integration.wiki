@@ -14,6 +14,10 @@ The current `rs_utils` native layout supports Sub Rosa `38e`. Do not force it to
 
 Install a matching release or wait until `rs_utils` adds support for that game version.
 
+## The server says SRC is required
+
+Clients without SRC are rejected with a message that includes `subrosacustom.github.io`. Install the current SRC client from that address before joining again.
+
 ## `/srcstatus` says `runtimeActive=false`
 
 Check these items:
