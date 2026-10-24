@@ -49,24 +49,36 @@ Large values can make a busy server stall. Small values make synchronization tak
 
 ## Client content layout
 
-Scripts use paths relative to `<clientRoot>/scripts`. Assets use paths relative to `<clientRoot>/assets`.
+Scripts use paths relative to `<clientRoot>/scripts`. Assets come from selected mode/plugin roots; see [Scoped assets](Scoped-assets). Ownership prefixes are stripped from client-visible paths.
 
 For example:
 
 ```text
 subrosacustom/scripts/main/init.lua
-subrosacustom/assets/data/model/truck.cmo
-subrosacustom/assets/texture/truck.png
-subrosacustom/assets/sound/truck.wav
+subrosacustom/scripts/plugins/shop.lua
+subrosacustom/assets/plugins/shop/data/model/truck.cmo
+subrosacustom/assets/plugins/shop/texture/truck.png
+subrosacustom/assets/plugins/shop/sound/truck.wav
 ```
 
 The client sees these paths:
 
 ```text
 main/init.lua
+plugins/shop.lua
 data/model/truck.cmo
 texture/truck.png
 sound/truck.wav
 ```
 
-Do not add `scripts/` or `assets/` to a path that an SRC Lua API expects to be relative to one of those directories.
+Client loaders use logical script or asset paths without `scripts/` or ownership prefixes. Native server loaders take server filesystem paths. ITM/IT3 integration setters also transmit their supplied path unchanged; follow the two-copy example in [Custom item types](Custom-item-types).
+
+## Browser information and local resource policy
+
+`motd` defaults to an empty string and is truncated to 160 bytes. The client renders it with the base game's single-byte font atlas when an SRC server is hovered.
+
+`motdIcon` defaults to an empty path. It accepts an exact 32×32 PNG smaller than 5 KiB. Relative paths use the server working directory. Invalid or missing files produce no icon. `motdIconData` is derived from the file; configure `motdIcon` instead.
+
+`disallowedPaths` defaults to an empty list. See [Resource pack policy](Resource-pack-policy) for validation and precedence.
+
+The event byte limit counts the complete encoded argument block, including its header and value tags. `maxEventBytes` is clamped to 1024–262144 bytes. Queue acceptance does not confirm delivery or processing; see [Events and binary data](Events-and-binary-data).

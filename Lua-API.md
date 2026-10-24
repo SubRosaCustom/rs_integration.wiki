@@ -2,7 +2,7 @@
 
 `rs_integration` adds the global `src` table to the RosaServer Lua runtime. It also adds functions to `itemTypes` and `vehicleTypes`.
 
-The current type definitions and every function signature are in the [Lua metadata](https://github.com/SubRosaCustom/rs_integration/tree/main/.meta/template).
+The [Lua metadata](https://github.com/SubRosaCustom/rs_integration/tree/3053f88/.meta/template) describes the published API, with known mismatches called out in these guides (including `canMountTo`). Check [Versions and compatibility](Versions-and-compatibility) before using development-only functions.
 
 Use these pages for full examples:
 
@@ -17,7 +17,7 @@ Use these pages for full examples:
 src.refreshSyncFiles()
 ```
 
-This scans `<clientRoot>/scripts` and `<clientRoot>/assets`, then refreshes connected clients.
+This scans scripts and the selected asset owners, then refreshes connected clients. See [Scoped assets](Scoped-assets).
 
 `src.refresh()` only sends the file index that is already in memory. Use `src.refreshSyncFiles()` after files change.
 
@@ -86,7 +86,7 @@ Custom vehicle slots use indexes `17` through `127`.
 ```lua
 local vehicle_type = vehicleTypes.clone("Town Car", {
 	name = "Delivery Car",
-	model = "data/model/delivery_car.sbv",
+	model = "delivery_car",
 	mass = 1400,
 })
 
@@ -145,3 +145,5 @@ This deletes the block on the server and sends the same change to SRC clients. I
 | `itemTypes.clone()` | Clone a stock or custom item type. |
 | `vehicleTypes.new()` | Create a vehicle type from a full definition. |
 | `vehicleTypes.clone()` | Clone a stock or custom vehicle type. |
+
+Vehicle `model` values are bare SBV names. The example requires a server file at `data/delivery_car.sbv`; see [Custom vehicle types](Custom-vehicle-types) for the client copy and native setup requirements.

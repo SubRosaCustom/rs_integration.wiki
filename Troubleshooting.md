@@ -53,3 +53,11 @@ Do not raise every transfer limit at once. Change one measured limit, restart th
 Use the plugin file name with `/srcreloadplugin`. Do not use `plugin.name` from inside the Lua file.
 
 For a single-file plugin at `plugins/noclip.lua`, use `noclip`. For a directory plugin at `plugins/shop/init.lua`, use `shop`.
+
+## Files exist but never enter the manifest
+
+Check [Scoped assets](Scoped-assets). Loose `assets/data/model`, `assets/texture`, and `assets/sound` directories are not general scan roots. Confirm the owning client plugin exists and is enabled, or that its mode is selected. A logical-path collision or invalid client configuration rejects the replacement snapshot; inspect the first discovery error before changing transfer limits.
+
+## Local development peers fail to join published servers
+
+Check [Versions and compatibility](Versions-and-compatibility). Published integration uses protocol 9; local protocol-10 development requires matching native client and integration changes.

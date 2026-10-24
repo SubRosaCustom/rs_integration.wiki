@@ -32,7 +32,7 @@ local custom_item = itemTypes.clone("Briefcase", {
 
 ## Supported overrides
 
-The override table can set these fields:
+Common override fields include:
 
 - `name`
 - `price`
@@ -46,33 +46,39 @@ The override table can set these fields:
 - `isGun`
 - `canMountTo`
 
-Use exact item names in `canMountTo`:
+Published source consumes a dense, one-based boolean array for `canMountTo`: entry `i` controls stock parent type index `i - 1`, up to stock index 45. String-keyed maps are ignored. The published metadata currently describes a different mapping contract; follow this implementation-specific form until source and metadata agree.
+
+Create the array explicitly:
 
 ```lua
+local rifle = assert(itemTypes.getByName("M-16"))
+local mounting = {}
+for index = 0, 45 do
+	mounting[index + 1] = index == rifle.index
+end
+
 local magazine = itemTypes.clone("M-16 Magazine", {
 	name = "Heavy Rifle Magazine",
 	magazineAmmo = 40,
-	canMountTo = {
-		["M-16"] = true,
-	},
+	canMountTo = mounting,
 })
 ```
 
 ## Set a CMO model
 
-Put the file under `<clientRoot>/assets/data/model`:
+Put the file under an enabled client plugin owner, for example `shop`; see [Scoped assets](Scoped-assets):
 
 ```text
-assets/data/model/custom_burger.cmo
+assets/plugins/shop/data/model/custom_burger.cmo
 ```
 
-Then use its model name:
+Then use its model name. This server item-assignment API differs from client `renderer:loadCMO`, which requires the full logical synced path:
 
 ```lua
 src.setItemTypeModel(custom_item, "custom_burger")
 ```
 
-You can target one player during a test:
+You can limit the immediate send to one player:
 
 ```lua
 src.setItemTypeModel(custom_item, "custom_burger", player)
@@ -88,19 +94,16 @@ The path is relative to `<clientRoot>/assets`.
 
 ## Load an ITM or IT3 definition
 
-Use an `.itm` file:
+These setters apply native server data and send the supplied path to clients. Use a logical manifest path, such as `data/model/custom_item.itm`, rather than a server ownership path:
 
 ```lua
-src.setItemTypeITM(custom_item, "assets/data/model/custom_item.itm")
+src.setItemTypeITM(custom_item, "data/model/custom_item.itm")
+src.setItemTypeIT3(custom_item, "data/model/custom_item.it3")
 ```
 
-Use an `.it3` file:
+Published server lookup tries the supplied path first, then `<clientRoot>/assets/<path>`, then `<clientRoot>/<path>`. It does not translate a scoped owner path into a logical client path. To use the example with scoped assets, keep identical server-readable files at `data/model/custom_item.itm` and `.it3`, and client copies at `<clientRoot>/assets/plugins/shop/data/model/` with an enabled `shop` entry. Avoid a stale working-directory copy shadowing the intended source.
 
-```lua
-src.setItemTypeIT3(custom_item, "assets/data/model/custom_item.it3")
-```
-
-These functions apply the definition on the server and send it to SRC clients. The path resolves against `clientRoot`, so include `assets/` when the file is under that directory.
+The transmitted path stays unchanged. Passing `assets/plugins/shop/...` may load on the server but does not match the stripped client manifest path. Confirm the logical entry in the manifest before calling a setter.
 
 ## Set a model texture
 
@@ -148,3 +151,7 @@ src.syncCustomItemTypes(player)
 ```
 
 `src.syncClientItemTypes` accepts an internal prepared payload. Normal server plugins should use `src.syncCustomItemTypes` instead.
+
+## Assignment lifetime
+
+The optional player argument limits the immediate send. Setters also update shared assignment state; later syncs can deliver it to other players. It is not a temporary per-player override. Clone overrides use native exposed fields and may ignore unsupported writes; verify the resulting values rather than treating the override table as validation.

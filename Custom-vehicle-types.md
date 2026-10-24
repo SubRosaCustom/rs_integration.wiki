@@ -81,9 +81,11 @@ Each seat position needs `x`, `y`, and `z`. Supply one position for each seat.
 src.setVehicleTypeModel(vehicle_type, "delivery_car")
 ```
 
-The model resolves from the synced assets. Vehicle model definitions normally use an `.sbv` file under `assets/data/model`.
+Use a bare SBV name without a directory or extension. Both creation and `src.setVehicleTypeModel` require the server file `data/<name>.sbv` relative to the server working directory. For `"delivery_car"`, install `data/delivery_car.sbv`. The server discovers independent `data/*.sbv` sources for client synchronization; inspect the manifest and verify the client receives the matching model. Do not move the server-native copy into `assets/data/model`.
 
-Send a model change to one player during testing:
+Additional custom textures and sounds belong to a selected owner; see [Scoped assets](Scoped-assets).
+
+Limit the immediate model send to one player:
 
 ```lua
 src.setVehicleTypeModel(vehicle_type, "delivery_car_test", player)
@@ -123,3 +125,5 @@ After the server starts:
 5. Check its model, seats, wheels, mass, handling, and audio.
 
 Test with a fresh reconnect. A vehicle can appear correct on a client that still has old local state.
+
+The optional player argument limits the immediate send. Setters still update shared server assignment state, so later synchronization can send that assignment to other players. It is not an isolated per-player test override.

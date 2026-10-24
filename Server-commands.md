@@ -24,7 +24,7 @@ The watcher setting changed by `/srcwatch` does not edit `config.yml`. Set `auto
 
 `/srcdisableplugin <plugin>` adds the plugin to `scripts/disabledPlugins.json` and refreshes clients.
 
-`/srcreloadplugin <plugin>` reloads one synced client plugin without sending a full refresh. Use the plugin file name, not its display name.
+`/srcreloadplugin <plugin>` requests a reload of one synced client plugin. Asset changes, scope membership changes, effective mode changes, or level changes promote the request to a full replay. Use the plugin file name, not its display name.
 
 The enable and disable commands only accept plugin names that exist under `<clientRoot>/scripts/plugins`.
 

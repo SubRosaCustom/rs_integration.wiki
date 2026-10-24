@@ -11,6 +11,10 @@
 - [Human models and world blocks](Human-models-and-world-blocks)
 - [Troubleshooting](Troubleshooting)
 
+- [Versions and compatibility](Versions-and-compatibility)
+- [Scoped assets](Scoped-assets)
+- [Resource pack policy](Resource-pack-policy)
+
 ## SRC
 
 - [Sub Rosa: Custom](https://github.com/SubRosaCustom)

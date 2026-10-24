@@ -13,11 +13,11 @@ src.registerHumanModel(20, {
 
 Human model indexes use `0` through `29`.
 
-Put the CMC files under the synced asset root:
+Put the CMC files under a selected asset owner. This example requires an enabled client entry at `scripts/plugins/wardrobe.lua` or `scripts/plugins/wardrobe/init.lua`; see [Scoped assets](Scoped-assets):
 
 ```text
-assets/data/model/worker_m.cmc
-assets/data/model/worker_f.cmc
+assets/plugins/wardrobe/data/model/worker_m.cmc
+assets/plugins/wardrobe/data/model/worker_f.cmc
 ```
 
 The names in Lua do not need the `.cmc` suffix.
@@ -75,3 +75,7 @@ src.deleteBlock(block_x, block_y, block_z)
 ```
 
 Do not delete blocks from client Lua. The server owns the level state and sends the deletion to SRC clients.
+
+## Reset and joining clients
+
+Integration records active-world deletions and replays them to joining clients. `ResetGame` suspends recording and replay while the map rebuilds; `PostResetGame` starts a new mutation generation. Deletions during that construction interval do not become persistent replay entries. Keep authoritative world changes on the server.

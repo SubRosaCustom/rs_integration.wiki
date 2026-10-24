@@ -8,7 +8,7 @@ SRC does not replace RosaServer. You still need a working RosaServer installatio
 
 - Opens the SRC TCP server on the same port number as the Sub Rosa server.
 - Sends scripts from `<clientRoot>/scripts`.
-- Sends models, textures, sounds, and other files from `<clientRoot>/assets`.
+- Sends selected mode/plugin models, textures, sounds, and other resources; see [Scoped assets](Scoped-assets).
 - Sends custom item types, vehicle types, and human models to SRC clients.
 - Lets server Lua and client Lua send named events to each other.
 - Can reject or remove players who do not use SRC.
@@ -45,3 +45,5 @@ If your server uses port `26903`, allow and forward both of these:
 - TCP `26903`
 
 Players on your local network can still connect when the public TCP port is closed. Test with a player outside your network before you announce the server.
+
+See [Versions and compatibility](Versions-and-compatibility) for the checked source revision and deployment limits.

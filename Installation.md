@@ -55,7 +55,7 @@ subrosacustom/
 └── assets/
 ```
 
-Put client Lua and its config files under `scripts`. Put models, textures, sounds, and maps under `assets`.
+Put client Lua and its config files under `scripts`. Place custom client resources under their selected mode or client plugin owner; follow [Scoped assets](Scoped-assets) before adding files. Loose files directly under `assets/` do not enter the general asset scan.
 
 To use [Sub Rosa: Custom Core](https://github.com/SubRosaCustom/core), copy the contents of the `core` repository into `subrosacustom/scripts`.
 

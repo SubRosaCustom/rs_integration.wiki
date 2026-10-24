@@ -50,7 +50,7 @@ assert(src.onClientEvent("garage.request", handle_garage_request))
 src.emitClientEvent(player, "notice.show", "Welcome to the server")
 ```
 
-The function returns `true` when the event entered that player's queue. It returns `false` when the player has no ready SRC connection.
+The function returns `true` when the event entered that player's queue. It returns `false` when the required connection/binding is unavailable, the encoded event exceeds the limit, transport budgets are full, or event IDs are exhausted. Queue admission requires an open connection with hello and player binding; it is not simply a `syncState == "ready"` test.
 
 ## Send to every SRC player
 
@@ -164,3 +164,11 @@ Reload one client plugin by its file name:
 ```lua
 src.reloadClientPlugin("shop")
 ```
+
+## Delivery guarantees
+
+Ordinary events use reliable fragmented UDP, with unordered delivery. A `true` return or broadcast count means queue acceptance, not remote receipt or successful handler execution. The default encoded argument limit is 256 KiB, including the argument header and value tags; the server can lower it.
+
+Disconnect discards pending transfers without replay into a new session. If a connection drops after an action executes, the sender may not know whether it ran. Validate requests and give application operations identifiers when retrying them could duplicate a purchase or other action. Handler processing results are transport diagnostics, not an application transaction response.
+
+Refresh pauses and preserves transport state; a new session resets it. See the [published transport contract](https://github.com/SubRosaCustom/rs_integration/blob/3053f88/docs/reliable_udp.md) and [Versions and compatibility](Versions-and-compatibility) for the separate local-only latest-state lane.
