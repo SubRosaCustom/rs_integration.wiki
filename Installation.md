@@ -2,6 +2,9 @@
 
 ## Requirements
 
+These repositories and their wikis are private at the checked baseline. Sign in with an account that has repository access to view source, wiki pages, or release downloads. A signed-out browser can show 404 even when the link is correct.
+
+
 - A working Linux Sub Rosa dedicated server.
 - RosaServer and RosaServerCore.
 - The latest [`rs_utils` release](https://github.com/SubRosaCustom/rs_utils/releases/latest).

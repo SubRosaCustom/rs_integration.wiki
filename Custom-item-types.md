@@ -90,7 +90,7 @@ src.setItemTypeModel(custom_item, "custom_burger", player)
 src.setItemTypeIcon(custom_item, "texture/custom_burger.png")
 ```
 
-The path is relative to `<clientRoot>/assets`.
+Use the logical client asset path after the selected ownership prefix is stripped. For `assets/plugins/shop/texture/custom_burger.png`, pass `texture/custom_burger.png`; see [Scoped assets](Scoped-assets).
 
 ## Load an ITM or IT3 definition
 
