@@ -21,6 +21,7 @@ You can leave the transfer and event limits at their defaults unless you have me
 | `disallowNonSRCPlayers` | `false` | Removes players who do not bind an SRC client after the join grace period. |
 | `autoRefreshEnabled` | `false` | Watches the client root and refreshes changed files. |
 | `autoRefreshDebounceTicks` | `20` | Wait time before a watched change starts a refresh. |
+| `disableClientTiremarks` | `false` | When `true`, disables SRC tire marks for connected clients and overrides their local preference. Clearing it restores each client's own preference; it does not force tire marks on. |
 
 ## Transfer limits
 
@@ -82,3 +83,7 @@ Client loaders use logical script or asset paths without `scripts/` or ownership
 `disallowedPaths` defaults to an empty list. See [Resource pack policy](Resource-pack-policy) for validation and precedence.
 
 The event byte limit counts the complete encoded argument block, including its header and value tags. `maxEventBytes` is clamped to 1024–262144 bytes. Queue acceptance does not confirm delivery or processing; see [Events and binary data](Events-and-binary-data).
+
+## Tire mark restriction
+
+Set `config.src.disableClientTiremarks = true` in the server Lua config to disable SRC tire marks for connected clients. The setting is sent in `HELLO_ACK`, `INDEX_RES` and `REFRESH_NOTICE`. Reload the server configuration and use the normal sync refresh flow to apply a change to connected clients. The restriction survives a temporary sync reconnect and is cleared when the server session ends. Updated clients treat an absent field as `false`; older clients ignore the field and cannot enforce it. No protocol version bump is required.

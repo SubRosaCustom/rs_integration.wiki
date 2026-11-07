@@ -28,6 +28,10 @@ The server persistent mode selects the mode assets. When it is empty, integratio
 
 Move loose assets into their owning mode/plugin directory before updating. The scanner has no general fallback to loose `assets/data`, `assets/texture`, or `assets/sound` trees. Missing selected roots contribute no files. Independent server `data/*.sbv` files and the selected map's `data/<level>/` sources have separate discovery paths; keep required native server files in place.
 
+## Snapshot limits
+
+Snapshot construction accepts at most 4,096 files and 256 MiB of source data across all bundles. Individual scripts are limited to 2 MiB, assets to 128 MiB, and logical paths to 1,024 bytes. These limits include files read during deduplication. A limit violation rejects the candidate and keeps the previous published snapshot; reduce the selected content before retrying.
+
 ## Collisions and refresh
 
 Identical content at the same logical path is deduplicated. Different content at the same path, differently cased aliases, invalid configuration, and scan failures reject the replacement snapshot. Owner symlinks must stay within their roots. The previous complete snapshot remains available when discovery rejects an update.
@@ -36,4 +40,4 @@ Identical content at the same logical path is deduplicated. Different content at
 
 A targeted plugin reload becomes a full replay when asset contents, scope membership, effective mode, or level change. Test mode switches and plugin disable/re-enable with a fresh client and during synchronization.
 
-See the [source contract](https://github.com/SubRosaCustom/rs_integration/blob/3053f88/docs/scoped_assets.md) and [Versions and compatibility](Versions-and-compatibility).
+See the [source contract](https://github.com/SubRosaCustom/rs_integration/blob/28db978/docs/scoped_assets.md) and [Versions and compatibility](Versions-and-compatibility).
