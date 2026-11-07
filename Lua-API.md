@@ -2,7 +2,7 @@
 
 `rs_integration` adds the global `src` table to the RosaServer Lua runtime. It also adds functions to `itemTypes` and `vehicleTypes`.
 
-The [Lua metadata](https://github.com/SubRosaCustom/rs_integration/tree/3053f88/.meta/template) describes the published API, with known mismatches called out in these guides (including `canMountTo`). Check [Versions and compatibility](Versions-and-compatibility) before using development-only functions.
+The [Lua metadata](https://github.com/SubRosaCustom/rs_integration/tree/28db978/.meta/template) describes the published API, with known mismatches called out in these guides (including `canMountTo`). Check [Versions and compatibility](Versions-and-compatibility) before using development-only functions.
 
 Use these pages for full examples:
 
