@@ -60,4 +60,4 @@ Check [Scoped assets](Scoped-assets). Loose `assets/data/model`, `assets/texture
 
 ## Local development peers fail to join published servers
 
-Check [Versions and compatibility](Versions-and-compatibility). Published integration uses protocol 9; local protocol-10 development requires matching native client and integration changes.
+Check [Versions and compatibility](Versions-and-compatibility). Client and integration must use the same protocol (currently 11); update them together.

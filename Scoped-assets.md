@@ -40,4 +40,4 @@ Identical content at the same logical path is deduplicated. Different content at
 
 A targeted plugin reload becomes a full replay when asset contents, scope membership, effective mode, or level change. Test mode switches and plugin disable/re-enable with a fresh client and during synchronization.
 
-See the [source contract](https://github.com/SubRosaCustom/rs_integration/blob/28db978/docs/scoped_assets.md) and [Versions and compatibility](Versions-and-compatibility).
+See [Versions and compatibility](Versions-and-compatibility).

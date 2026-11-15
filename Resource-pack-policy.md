@@ -1,6 +1,6 @@
 # Resource pack policy
 
-Protocol 9 sends a complete server policy for local resource replacements. Configure exact game-root-relative paths:
+The server sends a complete server policy for local resource replacements. Configure exact game-root-relative paths:
 
 ```yaml
 src:
@@ -16,4 +16,4 @@ Reload the server configuration through the normal configuration flow; editing t
 
 This policy controls participating SRC clients. It does not attest to a player's installation or prevent independently modified clients.
 
-See [Versions and compatibility](Versions-and-compatibility) and the [source contract](https://github.com/SubRosaCustom/rs_integration/blob/28db978/docs/resource_packs.md).
+See [Versions and compatibility](Versions-and-compatibility).

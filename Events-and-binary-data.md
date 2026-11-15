@@ -171,4 +171,4 @@ Ordinary events use reliable fragmented UDP, with unordered delivery. A `true` r
 
 Disconnect discards pending transfers without replay into a new session. If a connection drops after an action executes, the sender may not know whether it ran. Validate requests and give application operations identifiers when retrying them could duplicate a purchase or other action. Handler processing results are transport diagnostics, not an application transaction response.
 
-Refresh pauses and preserves transport state; a new session resets it. See the [published transport contract](https://github.com/SubRosaCustom/rs_integration/blob/28db978/docs/reliable_udp.md) and [Versions and compatibility](Versions-and-compatibility) for the separate local-only latest-state lane.
+Refresh pauses and preserves transport state; a new session resets it. See [Versions and compatibility](Versions-and-compatibility) for the latest-state lane.
