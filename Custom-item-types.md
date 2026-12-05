@@ -30,6 +30,19 @@ local custom_item = itemTypes.clone("Briefcase", {
 })
 ```
 
+## Spawn an item
+
+Save the `ItemType` returned by `itemTypes.clone` or `itemTypes.new`. After the type has registered and the world is ready, pass that value to RosaServer's `items.create` from your server script.
+
+```lua
+local function spawn_custom_burger(position)
+	local rotation = RotMatrix(1, 0, 0, 0, 1, 0, 0, 0, 1)
+	return items.create(assert(custom_burger), position, rotation)
+end
+```
+
+Call this function from your spawn logic with a world-space `Vector`. Keep `SRC_InitItemType` for defining the type and its client assets.
+
 ## Supported overrides
 
 Common override fields include:
@@ -63,6 +76,8 @@ local magazine = itemTypes.clone("M-16 Magazine", {
 	canMountTo = mounting,
 })
 ```
+
+The array stops at stock slot 45 even if you supply more entries. For hand position overrides, the clone table accepts a plain Lua table such as `leftHandPos = { x = 0, y = -0.03, z = -0.15 }` wherever RosaServer exposes the vector field. You can also assign a `Vector` directly to the returned item type after cloning. A CMO can supply its own hand attachment markers, so check those if the rendered grip differs from the server values.
 
 ## Set a CMO model
 
@@ -116,6 +131,8 @@ src.setItemTypeTexture(custom_item, "texture/custom_item.png")
 You can also use a supported built-in texture name, such as `gun_tex`, `grenade`, `soccerball`, `watermelon`, or `tex_2`.
 
 ## Set firing sounds
+
+Export each sound as a **mono WAV with signed 16-bit PCM**. A stereo WAV can play in an audio player and still fail in SRC. Pass the logical path seen in the synced manifest, such as `sound/custom_fire.wav` for a file under `assets/modes/my_mode/sound/custom_fire.wav`.
 
 Use one sound:
 

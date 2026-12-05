@@ -84,6 +84,15 @@ Client loaders use logical script or asset paths without `scripts/` or ownership
 
 The event byte limit counts the complete encoded argument block, including its header and value tags. `maxEventBytes` is clamped to 1024–262144 bytes. Queue acceptance does not confirm delivery or processing; see [Events and binary data](Events-and-binary-data).
 
+## Discord server policy
+
+Both options default to `false`.
+
+- `disableDiscordJoin: true` prevents updated clients from advertising a Discord join button or invite for this server session.
+- `hideDiscordDetails: true` hides the server name, mode, map, and player count from Discord presence. Set both flags if you want both restrictions.
+
+These settings are sent during hello, index sync, and refresh. Run a client version that understands the policy.
+
 ## Tire mark restriction
 
 Set `config.src.disableClientTiremarks = true` in the server Lua config to disable SRC tire marks for connected clients. The setting is sent in `HELLO_ACK`, `INDEX_RES` and `REFRESH_NOTICE`. Reload the server configuration and use the normal sync refresh flow to apply a change to connected clients. The restriction survives a temporary sync reconnect and is cleared when the server session ends. Updated clients treat an absent field as `false`; older clients ignore the field and cannot enforce it. No protocol version bump is required.

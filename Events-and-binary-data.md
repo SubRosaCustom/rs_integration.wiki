@@ -16,6 +16,8 @@ Events do not encode Lua tables or game userdata. Send separate values, JSON, or
 
 ## Receive a client event
 
+The callback receives `connection` first. Your payload starts at argument two, including when you send a single value. If your callback starts with your first payload field, the values will appear shifted. Resolve the sender with `src.getClientPlayer(connection)` and validate each payload value on the server.
+
 Register the handler once while the server plugin loads:
 
 ```lua

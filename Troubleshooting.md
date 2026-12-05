@@ -54,6 +54,14 @@ Use the plugin file name with `/srcreloadplugin`. Do not use `plugin.name` from 
 
 For a single-file plugin at `plugins/noclip.lua`, use `noclip`. For a directory plugin at `plugins/shop/init.lua`, use `shop`.
 
+## A client script fails without a RosaServer Lua error
+
+Check the SRC client's Lua errors and fix the first error in the synced script. A mode that starts with `local mode = ...` should use `mode:addHook(...)`. A plugin that starts with `local plugin = ...` should use `plugin:addHook(...)`. An error while loading the file can stop later hooks from registering.
+
+## The editor cannot find an SRC API
+
+Check which Lua runtime owns the API. For server-side functions such as `src.setItemTypeModel`, include this repo's `.meta/template` in the server workspace's Lua language server library and check `.meta/template/globals.lua`. Client APIs such as `renderer` use the SRC Core metadata in your client-script workspace. Use metadata from the same revision as the code you're running.
+
 ## Files exist but never enter the manifest
 
 Check [Scoped assets](Scoped-assets). Loose `assets/data/model`, `assets/texture`, and `assets/sound` directories are not general scan roots. Confirm the owning client plugin exists and is enabled, or that its mode is selected. A logical-path collision or invalid client configuration rejects the replacement snapshot; inspect the first discovery error before changing transfer limits.

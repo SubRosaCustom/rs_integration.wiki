@@ -28,6 +28,19 @@ local delivery_car = vehicleTypes.clone("Town Car", {
 
 The source can be an index, exact name, or `VehicleType` value.
 
+## Spawn a vehicle
+
+Keep the `VehicleType` returned by `vehicleTypes.clone` or `vehicleTypes.new` and pass it to RosaServer's `vehicles.create` once the world is ready.
+
+```lua
+local function spawn_delivery_car(position, color)
+	local rotation = RotMatrix(1, 0, 0, 0, 1, 0, 0, 0, 1)
+	return vehicles.create(assert(delivery_car), position, rotation, color)
+end
+```
+
+Supply a world-space `Vector` and a vehicle color index. The example uses the `delivery_car` variable from the clone example above.
+
 ## Supported clone overrides
 
 - `index`
@@ -97,7 +110,7 @@ src.setVehicleTypeModel(vehicle_type, "delivery_car_test", player)
 src.setVehicleTypeAudio(vehicle_type, "delivery_car")
 ```
 
-The audio name must match the client-side vehicle audio files sent through `assets`.
+The audio name must match the client-side vehicle audio files sent through `assets`. Export the files as mono WAV with signed 16-bit PCM.
 
 ## Send vehicle types again
 

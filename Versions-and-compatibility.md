@@ -6,6 +6,10 @@ These guides were checked on November 16, 2026 against [`rs_integration` at `cbc
 
 Current source uses control protocol 11, which does not accept older clients; protocol 10 added batched reliable UDP sends and latest-state events. Use matching client and server versions; the handshake rejects mismatches. Deploy and roll back the client and `rs_integration` together. Core supplies the Lua event API, while the native client and integration implement transport.
 
+## v1.1.0
+
+The client and integration still use protocol 11. This release adds optional Discord server policy flags to the existing TCP messages. If the server omits a flag, the v1.1.0 client treats it as `false`. The server also reduces event-name hashing and reliable UDP bookkeeping overhead without changing the UDP frame layout.
+
 ## Latest-state events
 
 ```lua
